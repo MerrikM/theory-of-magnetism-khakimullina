@@ -11,9 +11,9 @@ def calc_chi(h, w, gamma, m0, alpha):
 
 
 def main():
-    nu = 9.4e9  # частота, Гц
-    gamma = 1.761e7  # гиромагнитное отношение, рад/(с·Э)
-    m0 = 160  # намагниченность насыщения в СГС
+    nu = 9.4e9  # частота
+    gamma = 1.761e7  # гиромагнитное отношение
+    m0 = 160  # намагниченность насыщения
     w = 2 * np.pi * nu
     alpha = 3e9 / w
     h_res = w / gamma
@@ -23,7 +23,6 @@ def main():
     right = np.linspace(h_res + 0.1, 6000, 2500)
     h = np.concatenate((left, right))
     chi, chi_a = calc_chi(h, w, gamma, m0, 0)
-    # np.nan разрывает линии между двумя ветвями.
     x = np.insert(h / 1000, left.size, np.nan)
     ax1.plot(x, np.insert(chi.real, left.size, np.nan), label=r'$\chi$')
     ax1.plot(x, np.insert(chi_a.real, left.size, np.nan), '--', label=r'$\chi_a$')
@@ -32,7 +31,6 @@ def main():
     h = np.linspace(0, 6000, 3501)
     chi, chi_a = calc_chi(h, w, gamma, m0, alpha)
     x = h / 1000
-    # В принятой записи χ = χ′ − iχ″, поэтому χ″ = −Im(χ).
     ax2.plot(x, chi.real, 'C0', label=r"$\chi'$")
     ax2.plot(x, -chi.imag, 'C1', label=r"$\chi''$")
     ax2.plot(x, chi_a.real, '--C0', label=r"$\chi_a'$")
